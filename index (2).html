@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quantum Reality</title>
+<meta name="claude:search" content="Interactive quantum mechanics laboratory with double-slit, entanglement, tunnelling, hydrogen orbital and quantum Zeno experiments. Change parameters and watch simulations, graphs and equations respond. Dark scientific design.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#05060B;--t:#e8ecf8;--m:#96a0bd;--b:#3d7bff;--v:#9b6bff;--c:#48e5ff;--l:#3d7bff40;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--t);font:300 15px/1.6 Sora,system-ui,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:2;background:#05060Bee;border-bottom:1px solid var(--l);display:flex;gap:4px;overflow-x:auto;padding:8px}
+a{color:var(--c)}nav a{white-space:nowrap;text-decoration:none;color:var(--m);padding:6px 12px;border-radius:20px}nav a.on{color:var(--t);background:var(--l)}
+main{max-width:980px;margin:auto;padding:16px}section{display:none}section.on{display:block}section:fullscreen{background:var(--bg);overflow:auto;padding:20px}
+h1{font-size:clamp(2.2rem,9vw,5rem);line-height:1.05;margin:24px 0 8px}h2{margin:8px 0}
+canvas{width:100%;display:block;background:#0a0d18aa;border:1px solid var(--l);border-radius:12px;margin:10px 0;touch-action:pan-y}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;background:#111830aa;border:1px solid var(--l);border-radius:12px;padding:12px}
+label{color:var(--m);display:block}input[type=range]{width:100%;accent-color:var(--b)}
+select,button{font:inherit;color:var(--t);background:#121a36;border:1px solid var(--b);border-radius:8px;padding:7px 14px;cursor:pointer}
+:focus-visible{outline:2px solid var(--c)}.r{color:var(--c);font-weight:500}
+.eq{font-family:Cambria,serif;font-size:1.1rem;border-left:2px solid var(--v);padding-left:12px;overflow-x:auto;white-space:nowrap}p{max-width:70ch}
+body{background:radial-gradient(900px 600px at 10% 0,#1b1150aa,transparent),radial-gradient(800px 600px at 100% 40%,#04324aaa,transparent),var(--bg) fixed}
+h1,h2{background:linear-gradient(90deg,#48e5ff,#9b6bff,#ff5cc8,#48e5ff) 0/300% ;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 8s linear infinite}@keyframes hue{to{background-position:300% 0}}
+button{transition:box-shadow .2s,transform .2s}button:hover{box-shadow:0 0 22px #48e5ff99;transform:translateY(-2px)}
+section.on{animation:in .5s}@keyframes in{from{opacity:0;transform:scale(.97)}}
+#hx{height:520px;border:0;background:radial-gradient(#171045,#05060B 70%);border-radius:24px;cursor:crosshair}
+.pt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}.pt a{text-decoration:none;color:var(--t);border:1px solid hsl(var(--h) 90% 65%/.5);border-radius:18px 4px;padding:16px;background:linear-gradient(140deg,hsl(var(--h) 90% 55%/.22),transparent);transition:.25s}.pt a:hover{transform:translateY(-4px);box-shadow:0 8px 30px hsl(var(--h) 90% 60%/.45)}.pt b{display:block;font-size:2rem;color:hsl(var(--h) 90% 72%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav aria-label="Laboratories"><a href="#home">Home</a><a href="#slit">Double slit</a><a href="#ent">Entanglement</a><a href="#tun">Tunnelling</a><a href="#orb">Orbitals</a><a href="#zeno">Zeno</a><a href="#zoom">Atom dive</a><a href="#atom">Atom models</a><a href="#part">Particles</a><a href="#eq">Schrödinger</a><a href="#photo">Photoelectric</a><a href="#spec">Spectrum</a><a href="#unc">Uncertainty</a><a href="#quiz">Quiz</a></nav>
+<main>
+<section id="home"><h1>Quantum Reality</h1><p>Exploring the fundamental nature of reality through quantum mechanics.<br>Reality is stranger than it appears.</p>
+<button onclick="location.hash='slit'">Enter the laboratory</button> <button onclick="location.hash='zoom'">Dive into an atom</button><canvas id="hx" height="520" aria-label="Interactive particle universe; tap to change shape"></canvas>
+<p>Move across the particles to scatter them. Tap to collapse them and summon the next shape. This is art inspired by physics, not a simulation.</p>
+<div class="pt"><a href="#slit" style="--h:190"><b>∿</b>Double slit</a><a href="#ent" style="--h:265"><b>∞</b>Entanglement</a><a href="#tun" style="--h:320"><b>⇥</b>Tunnelling</a><a href="#orb" style="--h:220"><b>◉</b>Orbitals</a><a href="#zeno" style="--h:160"><b>◔</b>Zeno effect</a><a href="#zoom" style="--h:35"><b>⊙</b>Atom dive</a><a href="#atom" style="--h:0"><b>⚛</b>Atom models</a><a href="#part" style="--h:100"><b>✦</b>Particles</a><a href="#eq" style="--h:285"><b>ψ</b>Schrödinger</a><a href="#photo" style="--h:50"><b>☀</b>Photoelectric</a><a href="#spec" style="--h:340"><b>≋</b>Spectrum</a><a href="#unc" style="--h:175"><b>Δ</b>Uncertainty</a><a href="#quiz" style="--h:130"><b>?</b>Quiz</a></div>
+<h2>How the quantum story unfolded</h2><div id="tl"></div><h2>Constants of nature</h2><div class="k"><span>Planck h<br><b class="r">6.62607015×10⁻³⁴ J s</b></span><span>Light speed c<br><b class="r">299 792 458 m/s</b></span><span>Electron charge e<br><b class="r">1.602176634×10⁻¹⁹ C</b></span><span>Electron mass<br><b class="r">9.109×10⁻³¹ kg</b></span></div>
+<p>Quantum mechanics describes a system with a state whose complex amplitudes evolve smoothly. Their squared magnitudes give the probabilities of measurement outcomes.</p>
+<h2>References</h2><p>Griffiths &amp; Schroeter, <i>Introduction to Quantum Mechanics</i>. Sakurai &amp; Napolitano, <i>Modern Quantum Mechanics</i>. Nielsen &amp; Chuang, <i>Quantum Computation and Quantum Information</i>. <i>The Feynman Lectures on Physics</i>, vol. III.</p></section>
+
+<section id="slit"><h2>Double-slit experiment</h2><p>Electrons arrive one at a time, yet their positions build up a wave’s interference pattern.</p>
+<div class="k" id="sk"></div><p><button id="sgo">Pause</button> <button id="srs">Reset</button> <span class="r" id="so"></span></p>
+<canvas id="sa" height="150" aria-label="Source, slits, screen and detections"></canvas><canvas id="sc" height="240" aria-label="Probability and histogram"></canvas>
+<p class="eq">I(θ) ∝ sinc²(πa sinθ/λ) · [1 + V cos(2πd sinθ/λ)], &nbsp; V = √(1 − D²)</p>
+<p>D is which-path distinguishability. When the environment or a detector holds path information, the two alternatives stop interfering; no conscious observer is needed. The formula assumes equal slit amplitudes, pure detector states, the Fraunhofer (far-field) limit and a screen 1 m away. White line: single slit. Blue: current setup. Bars: finite random sample.</p></section>
+
+<section id="ent"><h2>Quantum entanglement</h2><p>Alice and Bob measure spins of a singlet pair. Bob’s second angle and Alice’s are each offset by 90° from the first.</p>
+<div class="k" id="ek"></div><p><button id="ego">Run experiment</button> <button id="ers">Reset</button></p><p class="r" id="eo"></p><canvas id="ec" height="240" aria-label="Correlation versus angle"></canvas>
+<p class="eq">|ψ⁻⟩ = (|↑↓⟩ − |↓↑⟩)/√2<br>P(same) = sin²(Δ/2), P(opposite) = cos²(Δ/2)<br>E = P(same) − P(opposite) = −cos(a − b)<br>S = E(a,b) − E(a,b′) + E(a′,b) + E(a′,b′)</p>
+<p>Local hidden-variable theories require |S| ≤ 2. Quantum mechanics allows 2√2 ≈ 2.828 (try a = 0°, b = 45°). Finite samples fluctuate. Each side alone sees 50/50 whatever the other chooses, so no message travels; correlations appear only after results are compared. This ideal model has perfect detectors.</p></section>
+
+<section id="tun"><h2>Quantum tunnelling</h2><p>A stationary scattering state meets a rectangular barrier.</p><div class="k" id="tk"></div><p class="r" id="to"></p>
+<canvas id="tc" height="300" aria-label="Potential, wavefunction and probability density"></canvas><canvas id="td" height="180" aria-label="Transmission versus energy"></canvas>
+<p class="eq">−(ħ²/2m) ψ″ + V(x)ψ = Eψ<br>E &lt; V₀: T = [1 + V₀² sinh²(κL) / 4E(V₀−E)]⁻¹<br>κ = √(2m(V₀−E))/ħ, &nbsp; R + T = 1</p>
+<p>Violet: potential. White: Re ψ, animated by its phase (slowed enormously). Cyan: |ψ|², relative to incident amplitude 1. This is the time-independent solution, not a travelling wave packet. Lower graph: T against E.</p></section>
+
+<section id="orb"><h2>Hydrogen orbitals</h2><div class="k" id="ok"></div><p class="r" id="oo"></p><canvas id="oc" height="380" aria-label="Orbital probability cloud; drag to rotate"></canvas>
+<p class="eq">ψₙₗₘ = Rₙₗ(r) Yₗᵐ(θ,φ) e^(−iEₙt/ħ), &nbsp; density = |ψ|², &nbsp; Eₙ = −13.6 eV/n²</p>
+<p>Each 3D dot is a position sampled from |ψ|². 2D shows the density in the x–z plane. Phase colour is the complex argument of ψ. An orbital is a probability amplitude, not a path an electron travels. Model: non-relativistic, fixed nucleus, no spin; lengths in Bohr radii (52.9 pm).</p></section>
+
+<section id="zeno"><h2>Quantum Zeno effect</h2><p>A driven two-level system, checked by ideal instantaneous projective measurements.</p><div class="k" id="zk"></div><p><button id="zgo">Start</button> <button id="zrs">Reset</button> <span class="r" id="zo"></span></p>
+<canvas id="zc" height="270" aria-label="Survival probability and measurement timeline"></canvas>
+<p class="eq">H = (ħΩ/2)σₓ, &nbsp; p(t) = 1 − (1−nₓ²) sin²(Ωt/2)<br>Survived every check: p(T/N)ᴺ</p>
+<p>Ω/2π = 0.5 MHz. White: no measurements. Cyan: probability of passing every check so far. Dots: one random run (cyan passed, violet failed). As N grows, survival approaches 1. Real measurements take time and add noise.</p></section>
+<section id="zoom"><h2>The endless atom dive</h2><p>Drag up or scroll to go deeper. Drag down to come back.</p><canvas id="dc" height="440" style="touch-action:none" aria-label="Endless zoom from atom to quarks"></canvas><button id="dg">Pause dive</button> <button id="di">Deeper</button><p>The first four stops are physics, drawn not to scale. No structure inside a quark has been observed. The last stop, where a new atom appears, is imagination that lets the journey repeat.</p></section>
+<section id="atom"><h2>Models of the atom</h2><div class="k" id="ak"></div><p class="r" id="ao"></p><canvas id="ac" height="360" aria-label="Atom model"></canvas><h2>Its electrons and quantum numbers</h2><p class="eq" id="ab"></p><p><b>n</b> sets the shell (1, 2, 3…). <b>l</b> sets the orbital shape (0 to n−1: s, p, d). <b>mₗ</b> sets the orientation (−l to +l). <b>mₛ</b> is spin, +½ (↑) or −½ (↓). No two electrons in an atom share all four (Pauli), and equal-energy orbitals fill singly first (Hund).</p></section>
+<section id="part"><h2>Fundamental particles</h2><p>The 17 particles of the Standard Model. Tap one.</p><div id="pg" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div><p class="k" id="po" aria-live="polite">Quarks and leptons make matter. Bosons carry forces, and the Higgs field gives many particles mass.</p><p>Each quark comes in three colours, and matter particles have antiparticles. Protons and neutrons are not on the list because they are made of quarks and gluons. Gravity is not in the model; the graviton is hypothetical.</p></section>
+<section id="eq"><h2>Schrödinger’s equation</h2><p class="eq">iħ ∂ψ/∂t = −(ħ²/2m) ∂²ψ/∂x² + Vψ</p><p><b>Left:</b> how the state changes in time. <b>First right term:</b> kinetic energy, from the curvature of ψ. <b>Vψ:</b> potential energy.</p><p>Trap a particle in a box and only certain waves fit: ψₙ = √(2/L) sin(nπx/L), with Eₙ = n²π²ħ²/2mL². Mix two and the probability starts to slosh.</p><div class="k" id="wk"></div><canvas id="wc" height="260" aria-label="Particle in a box"></canvas><p>Cyan: |ψ|². Violet: Re ψ. Units ħ = m = L = 1, slowed for viewing.</p></section>
+<section id="photo"><h2>Photoelectric effect</h2><p>Shine light on metal. Below the threshold colour, no brightness will free an electron.</p><div class="k" id="fk"></div><p class="r" id="fo"></p><canvas id="fc" height="260" aria-label="Light ejecting electrons"></canvas><p class="eq">K_max = hf − φ</p><p>Ideal single-photon model. Einstein’s explanation won the 1921 Nobel Prize.</p></section>
+<section id="spec"><h2>Hydrogen spectrum</h2><p>An electron drops to a lower level and emits one photon.</p><div class="k" id="rk"></div><p class="r" id="ro"></p><canvas id="rc" height="300" aria-label="Energy levels and emitted light"></canvas><p class="eq">1/λ = R_H (1/n_f² − 1/n_i²)</p></section>
+<section id="unc"><h2>Uncertainty principle</h2><p>Squeeze the position and the momentum spreads out.</p><div class="k" id="uk"></div><p class="r" id="uo"></p><canvas id="uc" height="260" aria-label="Position and momentum distributions"></canvas><p class="eq">Δx Δp ≥ ħ/2</p><p>A Gaussian packet reaches the minimum. The limit comes from the wave nature of the state, not from clumsy instruments.</p></section>
+<section id="quiz"><h2>Test yourself</h2><div class="k" id="qz" style="display:block"></div></section>
+<p><button id="fs">Full screen</button></p></main>
+<script>
+const $=i=>document.getElementById(i),PI=Math.PI,{sin,cos,sqrt,exp,abs,random:rnd}=Math,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function ui(box,list,fn){const v={};for(const [k,name,a,b,s,d,u] of list){const l=document.createElement('label');$(box).append(l);let e;
+if(Array.isArray(a)){e=document.createElement('select');a.forEach(o=>e.add(new Option(o)));l.append(name,' ',e);v[k]=a[0];e.onchange=()=>{v[k]=e.value;fn(k)}}
+else{const t=document.createElement('span');e=document.createElement('input');Object.assign(e,{type:'range',min:a,max:b,step:s,value:d});v[k]=d;t.textContent=`${name}: ${d} ${u}`;l.append(t,e);e.oninput=()=>{v[k]=+e.value;t.textContent=`${name}: ${v[k]} ${u}`;fn(k)}}}return v}
+function cv(id){const c=$(id),h=+(c.dataset.h||=c.height),w=c.clientWidth||300,r=devicePixelRatio||1;if(c.width!==Math.round(w*r)){c.width=w*r;c.height=h*r;c.style.height=h+'px'}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return{g,w,h}}
+function line(g,n,fx,fy,col){g.strokeStyle=col;g.lineWidth=1.6;g.beginPath();for(let i=0;i<=n;i++)g[i?'lineTo':'moveTo'](fx(i/n),fy(i/n));g.stroke()}
+function txt(g,s,x,y){g.fillStyle='#96a0bd';g.font='11px Sora,sans-serif';g.fillText(s,x,y)}
+function axes(g,w,h,x,y,x0,x1,y0,y1){g.strokeStyle='#3d7bff60';g.strokeRect(34,18,w-44,h-48);txt(g,y,34,12);txt(g,x,w/2-40,h-3);txt(g,x0,34,h-18);txt(g,x1,w-34,h-18);txt(g,y0,4,h-30);txt(g,y1,4,26);return[u=>34+u*(w-44),u=>h-30-u*(h-48)]}
+
+// Double slit
+const N=121;let hist,total,dots,run=!still,acc=0;
+const S=ui('sk',[['mode','Slits',['Double','Single']],['rate','Electrons per second',10,1000,10,200,''],['l','Wavelength',20,100,1,50,'pm'],['d','Slit separation',150,500,10,270,'nm'],['a','Slit width',30,120,2,62,'nm'],['D','Which-path distinguishability D',0,1,.05,0,'']],k=>{if(k!=='rate')sreset()});
+const env=x=>{const b=PI*S.a*1e-9*x*1e-3/(S.l*1e-12);return b?(sin(b)/b)**2:1};
+const inten=x=>env(x)*(S.mode=='Single'?1:(1+sqrt(1-S.D**2)*cos(2*PI*S.d*1e-9*x*1e-3/(S.l*1e-12)))/2);
+const X=i=>(i/(N-1)-.5)*3;let cdf;
+function sreset(){hist=Array(N).fill(0);total=0;dots=[];let s=0;cdf=hist.map((_,i)=>s+=inten(X(i)));$('so').textContent=`Fringe spacing λL/d = ${(S.l/S.d).toFixed(3)} mm`+(S.mode=='Single'?' (needs two slits)':'')}
+function fire(){const r=rnd()*cdf[N-1],i=cdf.findIndex(c=>c>=r);hist[i]++;total++;dots.push([i/(N-1),rnd()]);if(dots.length>2500)dots.shift()}
+$('sgo').onclick=e=>{run=!run;e.target.textContent=run?'Pause':'Start'};$('sgo').textContent=run?'Pause':'Start';$('srs').onclick=sreset;sreset();
+function slit(t,dt){if(run){for(acc+=S.rate*dt;acc>=1;acc--)fire()}
+let{g,w,h}=cv('sa');const bx=w*.28,sx=w*.65;g.fillStyle='#48e5ff';g.fillRect(8,h/2-6,12,12);txt(g,'Source',4,h-8);txt(g,'Slits',bx-12,h-8);txt(g,'Screen (front view) →',sx,h-8);
+g.fillStyle='#9b6bff';const gaps=S.mode=='Single'?[h/2]:[h/2-22,h/2+22];let y=0;for(const q of gaps){g.fillRect(bx,y,4,q-7-y);y=q+7}g.fillRect(bx,y,4,h-18-y);
+if(run)for(let i=0;i<14;i++){const u=(t*.4+i/14)%1;g.fillStyle='#48e5ff';g.fillRect(20+u*(bx-20),h/2,3,3)}
+g.strokeStyle='#3d7bff55';for(const q of gaps)for(let i=0;i<5;i++){g.beginPath();g.arc(bx,q,((t*30+i*30)%150),-1,1);g.stroke()}
+g.fillStyle='#48e5ff';for(const[u,v]of dots)g.fillRect(sx+u*(w-sx-8),10+v*(h-35),1.5,1.5);
+({g,w,h}=cv('sc'));const[px,py]=axes(g,w,h,'Screen position (mm)','Relative probability; '+total+' detections','-1.5','1.5','0','1');
+const scale=total?total/cdf[N-1]:1;g.fillStyle='#9b6bff77';hist.forEach((n,i)=>{const p=Math.min(1,n/scale);g.fillRect(px(i/N),py(p),(w-44)/N-.5,py(0)-py(p))});
+line(g,300,px,u=>py(env((u-.5)*3)),'#ffffff55');line(g,300,px,u=>py(inten((u-.5)*3)),'#3d7bff')}
+
+// Entanglement
+let res=null;const E=ui('ek',[['a','Alice angle a',0,180,1,0,'°'],['b','Bob angle b',0,180,1,45,'°'],['n','Trials per setting',100,20000,100,2000,'']],()=>{res=null;ent()});
+const pairs=()=>[[E.a,E.b],[E.a,E.b+90],[E.a+90,E.b],[E.a+90,E.b+90]],q=(a,b)=>-cos((a-b)*PI/180),Sof=x=>x[0]-x[1]+x[2]+x[3];
+$('ego').onclick=()=>{res=pairs().map(([a,b])=>{const c=[0,0,0,0],p=(1-cos((a-b)*PI/180))/4;for(let i=0;i<E.n;i++){const r=rnd();c[r<p?0:r<2*p?1:r<.5+p?2:3]++}return c});ent()};$('ers').onclick=()=>{res=null;ent()};
+function ent(){const th=pairs().map(p=>q(...p)),m=res&&res.map(c=>(c[0]+c[1]-c[2]-c[3])/E.n);
+$('eo').innerHTML=`Theory: E(a,b) = ${th[0].toFixed(3)}, |S| = ${abs(Sof(th)).toFixed(3)}`+(res?`<br>Sample: E(a,b) = ${m[0].toFixed(3)}, |S| = ${abs(Sof(m)).toFixed(3)} ${abs(Sof(m))>2?'(above classical bound 2)':'(within classical bound 2)'}<br>Counts for (a,b): ++ ${res[0][0]}, −− ${res[0][1]}, +− ${res[0][2]}, −+ ${res[0][3]}`:'<br>Run the experiment to collect a sample.');
+const{g,w,h}=cv('ec'),[px,py]=axes(g,w,h,'a − b (degrees)','Correlation E','-180','180','-1','1');line(g,200,px,u=>py((1-cos((u-.5)*2*PI))/2),'#48e5ff');line(g,2,px,u=>py(abs(u*2-1)),'#9b6bff');txt(g,'cyan: quantum   violet: a local model   white: |S| (scale 0–3, dashed = 2)',40,32);
+g.setLineDash([4,4]);line(g,1,px,()=>py(2/3),'#fff6');g.setLineDash([]);g.fillStyle='#fff';g.fillRect(w-24,py(0),8,-(py(0)-py(abs(Sof(m||th))/3)));
+if(res)pairs().forEach(([a,b],i)=>{const d=((a-b+540)%360)-180;g.fillRect(px((d+180)/360)-3,py((m[i]+1)/2)-3,6,6)})}
+
+// Tunnelling
+const T=ui('tk',[['E','Particle energy',.05,3,.05,.8,'eV'],['V','Barrier height',.1,2,.05,1,'eV'],['L','Barrier width',.1,2,.05,.5,'nm'],['m','Mass',.1,3,.1,1,'× electron'],['s','Animation speed',0,3,.1,1,'×']],()=>{});
+function solve(En){const k=5.12317*sqrt(T.m*En),z=26.2468*T.m*(En-T.V),p=sqrt(abs(z));
+const bar=s=>{const C=z>0?cos(p*s):Math.cosh(p*s),Sn=p<1e-6?s:(z>0?sin(p*s):Math.sinh(p*s))/p;return[C,Sn,-z*Sn]};
+const at=x=>{if(x>T.L){const r=cos(k*(x-T.L)),i=sin(k*(x-T.L));return[r,i]}const[C,Sn]=bar(x-T.L);return[C,k*Sn]};
+const[C,Sn,dS]=bar(-T.L),f=[C,k*Sn],df=[dS,k*C];const A=[(f[0]+df[1]/k)/2,(f[1]-df[0]/k)/2],B=[(f[0]-df[1]/k)/2,(f[1]+df[0]/k)/2],a2=A[0]**2+A[1]**2;
+const psi=x=>{let v;if(x<0){const c=cos(k*x),s=sin(k*x);v=[A[0]*c-A[1]*s+B[0]*c+B[1]*s,A[0]*s+A[1]*c-B[0]*s+B[1]*c]}else v=at(x);return[(v[0]*A[0]+v[1]*A[1])/a2,(v[1]*A[0]-v[0]*A[1])/a2]};
+return{psi,T:1/a2,R:(B[0]**2+B[1]**2)/a2}}
+let ph=0;function tun(t,dt){ph+=still?0:dt*3*T.s;const o=solve(T.E);$('to').textContent=`T = ${o.T.toPrecision(4)}   R = ${o.R.toPrecision(4)}   R + T = ${(o.R+o.T).toFixed(6)}`;
+let{g,w,h}=cv('tc'),[px,py]=axes(g,w,h,'x (nm)','ψ (relative)   potential and E on a 0–3 eV scale','-3',(T.L+3).toFixed(1),'-2','4');const x=u=>-3+u*(T.L+6),Y=v=>py((v+2)/6);
+line(g,600,px,u=>py(x(u)>=0&&x(u)<=T.L?T.V/3:0),'#9b6bff');g.setLineDash([4,4]);line(g,1,px,()=>py(T.E/3),'#9b6bff88');g.setLineDash([]);
+line(g,600,px,u=>{const v=o.psi(x(u));return Y(v[0]*cos(ph)+v[1]*sin(ph))},'#ffffffaa');line(g,600,px,u=>{const v=o.psi(x(u));return Y(v[0]**2+v[1]**2)},'#48e5ff');
+({g,w,h}=cv('td'));[px,py]=axes(g,w,h,'E (eV)','Transmission T','0','3','0','1');line(g,300,px,u=>py(solve(u*3+.001).T),'#3d7bff');g.fillStyle='#48e5ff';g.fillRect(px(T.E/3)-3,py(o.T)-3,6,6)}
+
+// Orbitals
+let pts=[],rot=.5,tilt=.3,drag=null;
+const O=ui('ok',[['o','n, l (orbital)',['1s','2s','2p','3s','3p','3d']],['m','m',['0']],['view','View',['3D','2D']],['col','Colour',['Density','Phase']],['z','Zoom',.5,2.5,.1,1,'×']],k=>{if(k==='o'){const e=$('ok').querySelectorAll('select')[1],l='spd'.indexOf(O.o[1]);e.length=0;for(let m=-l;m<=l;m++)e.add(new Option(m));e.value=O.m='0'}if(k==='o'||k==='m')sample()});
+const R={'1s':r=>2*exp(-r),'2s':r=>(1-r/2)*exp(-r/2)/sqrt(2),'2p':r=>r*exp(-r/2)/sqrt(24),'3s':r=>2/sqrt(27)*(1-2*r/3+2*r*r/27)*exp(-r/3),'3p':r=>8/(27*sqrt(6))*(r-r*r/6)*exp(-r/3),'3d':r=>4/(81*sqrt(30))*r*r*exp(-r/3)};
+function Th(c){const l='spd'.indexOf(O.o[1]),m=+O.m,a=abs(m),s=sqrt(1-c*c),sg=m>0&&m%2?-1:1;const v=l==0?sqrt(1/4/PI):l==1?(a?sqrt(3/8/PI)*s:sqrt(3/4/PI)*c):a==0?sqrt(5/16/PI)*(3*c*c-1):a==1?sqrt(15/8/PI)*s*c:sqrt(15/32/PI)*s*s;return sg*v}
+function sample(){const f=R[O.o],M=600,dr=40/M,c=[];let s=0;for(let i=0;i<M;i++){const r=(i+.5)*dr;c.push(s+=r*r*f(r)**2)}let mx=0;for(let i=0;i<=100;i++)mx=Math.max(mx,Th(i/50-1)**2);
+pts=[];while(pts.length<3500){const u=rnd()*s,r=(c.findIndex(v=>v>=u)+rnd())*dr,z=rnd()*2-1;const y=Th(z);if(rnd()*mx>y*y)continue;const p=rnd()*2*PI,q=sqrt(1-z*z);pts.push([r*q*cos(p),r*q*sin(p),r*z,(f(r)*y<0?PI:0)+O.m*p])}
+const n=+O.o[0],l='spd'.indexOf(O.o[1]);$('oo').textContent=`n = ${n}, l = ${l}, m = ${O.m}. Radial nodes: ${n-l-1}. Angular nodes: ${l}. Energy: ${(-13.606/n/n).toFixed(2)} eV`}
+sample();const oc=$('oc');oc.onpointerdown=e=>drag=[e.clientX,e.clientY];onpointerup=onpointercancel=()=>drag=null;onpointermove=e=>{if(drag){rot+=(e.clientX-drag[0])*.01;tilt+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]}};
+function orb(t,dt){const{g,w,h}=cv('oc'),n=+O.o[0],sc=Math.min(w,h)/[0,10,28,52][n]*O.z,wt=still?0:t*2/n/n;
+if(O.view=='3D'){if(!drag&&!still)rot+=dt*.2;for(const[x,y,z,p]of pts){const X1=x*cos(rot)-y*sin(rot),Y1=x*sin(rot)+y*cos(rot);g.fillStyle=O.col=='Phase'?`hsl(${(p-wt)*180/PI} 90% 65%)`:'#48e5ffaa';g.fillRect(w/2+X1*sc,h/2-(z*cos(tilt)-Y1*sin(tilt))*sc,2,2)}txt(g,'Drag to rotate',10,h-8)}
+else{const f=R[O.o],c=5,v=[];let mx=0;for(let i=0;i<w;i+=c)for(let j=0;j<h;j+=c){const x=(i-w/2)/sc,z=(h/2-j)/sc,r=Math.hypot(x,z)||1e-6,a=f(r)*Th(z/r),d=a*a;mx=Math.max(mx,d);v.push([i,j,d,(a<0?PI:0)+(x<0?PI*O.m:0)])}
+for(const[i,j,d,p]of v){g.fillStyle=O.col=='Phase'?`hsl(${(p-wt)*180/PI} 90% 60%)`:'#48e5ff';g.globalAlpha=sqrt(d/mx);g.fillRect(i,j,c,c)}g.globalAlpha=1;txt(g,'x–z plane, shading ∝ √density',10,h-8)}}
+
+// Zeno
+let zt=0,zr=false,shots=[];
+const Z=ui('zk',[['N','Number of measurements N',1,50,1,4,''],['T','Total time',.2,4,.1,1,'µs'],['s','Initial state',['|0⟩','|1⟩','tilted (nₓ = 0.5)']]],()=>zreset());
+const p=t=>1-(Z.s[0]=='t'?.75:1)*sin(PI*.5*t)**2;
+function zreset(){zt=0;zr=false;$('zgo').textContent='Start';let ok=true;shots=[];for(let i=1;i<=Z.N;i++){if(ok)ok=rnd()<p(Z.T/Z.N);shots.push(ok)}
+$('zo').textContent=`At time T: unmeasured ${p(Z.T).toFixed(3)}, passed all ${Z.N} checks ${(p(Z.T/Z.N)**Z.N).toFixed(3)}`}
+$('zrs').onclick=zreset;$('zgo').onclick=e=>{if(zt>=1){zreset()}zr=!zr;e.target.textContent=zr?'Pause':'Start'};zreset();
+function zeno(t,dt){if(zr){zt=Math.min(1,zt+dt/5);if(zt==1){zr=false;$('zgo').textContent='Start'}}
+const{g,w,h}=cv('zc'),[px,py]=axes(g,w,h,'time (µs)','Survival probability','0',Z.T,'0','1'),end=zt||1;
+line(g,300,u=>px(u*end),u=>py(p(u*end*Z.T)),'#fff9');line(g,600,u=>px(u*end),u=>{const s=u*end*Z.T,d=Z.T/Z.N,k=Math.floor(s/d+1e-9);return py(p(d)**k*p(Math.max(0,s-k*d)))},'#48e5ff');
+shots.forEach((ok,i)=>{const u=(i+1)/Z.N;if(u<=end+1e-9){g.fillStyle=ok?'#48e5ff':'#9b6bff';g.beginPath();g.arc(px(u),py(0)-6,3,0,7);g.fill()}})}
+
+// Home
+function home(t){const{g,w,h}=cv('hc'),τ=still?1:t%8,s=1+τ*τ/144,k=6,c=-4+τ;
+for(let i=0;i<60;i++){g.fillStyle='#3d7bff55';g.fillRect((i*137.5+t*(still?0:4+i%7))%w,(i*71)%h,2,2)}
+const f=u=>{const x=u*16-8,a=exp(-((x-c)**2)/(4*s))/s**.25,ph=k*x-k*k*τ/12+(x-c)**2*τ/(48*s);return[a*a,a*cos(ph)]};
+line(g,600,u=>u*w,u=>h/2-f(u)[1]*h*.3,'#9b6bff88');line(g,600,u=>u*w,u=>h/2-f(u)[0]*h*.42,'#48e5ff')}
+
+// Endless dive
+let depth=0,auto=!still,dy=null;const dc=$('dc');
+const stops=[['Atom','about 10⁻¹⁰ m: an electron cloud, mostly spread-out probability'],['Nucleus','about 10⁻¹⁵ to 10⁻¹⁴ m: protons and neutrons'],['Proton','about 1.7×10⁻¹⁵ m: quarks bound by gluons'],['Quark','under 10⁻¹⁸ m: point-like as far as we know'],['Imagination','beyond known physics']];
+function ball(g,x,y,r,col){const a=g.globalAlpha,f=g.createRadialGradient(x-r*.3,y-r*.3,0,x,y,r);f.addColorStop(0,'#fff');f.addColorStop(.3,col);f.addColorStop(1,col+'22');g.fillStyle=f;g.globalAlpha=a;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()}
+function stage(g,i,R,t){if(i==0){for(let j=0;j<500;j++){const a=j*2.39996+t*(.1+j%5*.03),r=R*(-Math.log(1-(j+.5)/500))/5;g.fillStyle=j%3?'#48e5ff':'#3d7bff';g.fillRect(cos(a)*r,sin(a)*r*(.7+.3*sin(j)),2,2)}ball(g,0,0,R/14,'#9b6bff')}
+else if(i==1){for(let j=18;j>=0;j--){const a=j*2.39996,r=R*.16*sqrt(j);ball(g,cos(a)*r+sin(t*5+j)*R*.015,sin(a)*r+cos(t*4+j)*R*.015,R*.2,j%2?'#3d7bff':'#ff5c8a')}}
+else if(i==2){ball(g,0,0,R,'#3d2a70');const q=[0,1,2].map(j=>{const a=j*2.094+t*.7,r=j?R*.55:R*.04;return[cos(a)*r,sin(a)*r]});for(let j=0;j<3;j++){const a=q[j],b=q[(j+1)%3];line(g,60,u=>a[0]+(b[0]-a[0])*u+sin(u*50+t*8)*R*.03,u=>a[1]+(b[1]-a[1])*u+cos(u*50+t*8)*R*.03,'#ffd166')}q.forEach((v,j)=>ball(g,v[0],v[1],R*.13,['#3d7bff','#ff5c8a','#48ff9b'][j]))}
+else if(i==3){ball(g,0,0,R*.1,'#ff5c8a');for(let j=0;j<40;j++){const a=j*2.4+t,r=R*(.15+((j*.137+t*.2)%1)*.8);ball(g,cos(a)*r,sin(a)*r,R*.015,'#48e5ff')}}
+else{for(let k=1;k<9;k++)line(g,90,u=>cos(u*2*PI)*R*k/8*(1+.08*sin(u*12*PI+t*2+k)),u=>sin(u*2*PI)*R*k/8*(1+.08*sin(u*12*PI+t*2+k)),k%2?'#9b6bff88':'#48e5ff66');ball(g,0,0,R*.07,'#48e5ff')}}
+function zoom(t,dt){if(auto&&dy===null)depth+=dt*.22;const{g,w,h}=cv('dc'),n=((Math.floor(depth)%5)+5)%5,f=depth-Math.floor(depth),R=Math.min(w,h)*.42,tm=still?0:t;g.save();g.translate(w/2,h/2);
+g.globalAlpha=Math.min(1,(1-f)*1.6);stage(g,n,R*14**f,tm);g.globalAlpha=Math.min(1,f*2);stage(g,(n+1)%5,R*14**(f-1),tm);g.restore();const s=stops[f<.6?n:(n+1)%5];g.fillStyle='#fff';g.font='700 22px Sora,sans-serif';g.fillText(s[0],14,30);txt(g,s[1],14,50);txt(g,'Depth '+depth.toFixed(1),14,h-12)}
+dc.onpointerdown=e=>{dy=e.clientY;dc.setPointerCapture(e.pointerId)};dc.onpointermove=e=>{if(dy!==null){depth+=(dy-e.clientY)/200;dy=e.clientY}};dc.onpointerup=dc.onpointercancel=()=>dy=null;
+dc.addEventListener('wheel',e=>{e.preventDefault();depth+=e.deltaY/600},{passive:false});
+$('dg').textContent=auto?'Pause dive':'Start dive';$('dg').onclick=e=>{auto=!auto;e.target.textContent=auto?'Pause dive':'Start dive'};$('di').onclick=()=>depth+=.5;
+// Atom models
+const els='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'.split(' ');
+const about={Dalton:'1803: a solid, indivisible sphere.',Thomson:'1904: electrons set in a ball of positive charge.',Rutherford:'1911: a tiny dense nucleus with electrons around it.',Bohr:'1913: electrons in fixed energy levels. Works for hydrogen, fails in general.',Quantum:'1926 onward: electrons are described by wavefunctions, shown as probability clouds (schematic).'};
+const AT=ui('ak',[['m','Model',Object.keys(about),],['Z','Atomic number',1,18,1,6,'']],()=>fill());AT.m='Quantum';$('ak').querySelector('select').value='Quantum';
+function fill(){$('ao').textContent=`${els[AT.Z-1]}: ${about[AT.m]}`;let left=AT.Z,out='';for(const[name,c]of[['1s',1],['2s',1],['2p',3],['3s',1],['3p',3]]){if(!left)break;const k=Math.min(left,2*c);left-=k;let b='';for(let i=0;i<c;i++)b+='['+(k>i?'↑':' ')+(k>c+i?'↓':' ')+'] ';out+=`${name}<sup>${k}</sup> &nbsp;n=${name[0]}, l=${'sp'.indexOf(name[1])}, mₗ=${c>1?'−1,0,+1':'0'} &nbsp;${b}<br>`}$('ab').innerHTML=out}fill();
+function atom(t){const{g,w,h}=cv('ac'),tm=still?0:t,m=AT.m,R=Math.min(w,h)*.44,sh=[Math.min(AT.Z,2),Math.max(0,Math.min(AT.Z-2,8)),Math.max(0,AT.Z-10)].filter(Boolean);g.save();g.translate(w/2,h/2);
+if(m=='Dalton')ball(g,0,0,R*.7,'#3d7bff');else{if(m=='Thomson')ball(g,0,0,R*.8,'#70305a');else ball(g,0,0,11,'#ff5c8a');let n=0;sh.forEach((c,s)=>{const r=R*(s+1)/sh.length;if(m=='Bohr')line(g,90,u=>r*cos(u*2*PI),u=>r*sin(u*2*PI),'#3d7bff66');if(m=='Quantum'){for(let j=0;j<c*90;j++){const a=j*2.39996+tm*.2,d=r*(.75+.3*sin(j*12.9)*cos(j*4.1));g.fillStyle='#48e5ff99';g.fillRect(cos(a)*d,sin(a)*d,2,2)}}else for(let j=0;j<c;j++,n++){const a=j*2*PI/c+(m=='Thomson'?s:tm/(s+1));if(m=='Rutherford'){g.save();g.rotate(n*.7);line(g,60,u=>r*cos(u*2*PI),u=>r*.4*sin(u*2*PI),'#3d7bff44');ball(g,r*cos(a),r*.4*sin(a),6,'#48e5ff');g.restore()}else{const d=m=='Thomson'?r*.65:r;ball(g,d*cos(a),d*sin(a),7,'#48e5ff')}}})}g.restore()}
+// Particles
+const PT='u|Up quark|2.2 MeV|+2/3|½;c|Charm quark|1.27 GeV|+2/3|½;t|Top quark|173 GeV|+2/3|½;g|Gluon: strong force|0|0|1;d|Down quark|4.7 MeV|−1/3|½;s|Strange quark|93 MeV|−1/3|½;b|Bottom quark|4.18 GeV|−1/3|½;γ|Photon: electromagnetism|0|0|1;e|Electron|0.511 MeV|−1|½;μ|Muon|105.7 MeV|−1|½;τ|Tau|1.777 GeV|−1|½;Z|Z boson: weak force|91.2 GeV|0|1;νₑ|Electron neutrino|under 0.45 eV|0|½;νμ|Muon neutrino|tiny, nonzero mass not individually measured|0|½;ντ|Tau neutrino|tiny, nonzero mass not individually measured|0|½;W|W boson: weak force|80.4 GeV|±1|1;H|Higgs boson|125 GeV|0|0'.split(';');
+PT.forEach(s=>{const[sym,name,mass,ch,spin]=s.split('|'),b=document.createElement('button'),col=name.includes('quark')?'#9b6bff':spin=='½'?'#48e5ff':'#ffd166';b.textContent=sym;b.setAttribute('aria-label',name);b.style.cssText=`border-color:${col};box-shadow:0 0 12px ${col}55 inset;font-size:1.4rem;padding:14px 0`;b.onclick=()=>$('po').innerHTML=`<b>${name}</b><span>Mass: ${mass}${mass.includes('eV')?'/c²':''}</span><span>Charge: ${ch} e</span><span>Spin: ${spin}</span>`;$('pg').append(b)});const part=()=>{};
+// Box
+const SE=ui('wk',[['a','First state n',1,6,1,1,''],['b','Second state n',1,6,1,2,'']],()=>{});
+function eq(t){const{g,w,h}=cv('wc'),tm=still?0:t*.25,f=x=>{let re=0,im=0;for(const n of[SE.a,SE.b]){const v=sin(n*PI*x),ph=-n*n*PI*PI*tm/2;re+=v*cos(ph);im+=v*sin(ph)}const k=SE.a==SE.b?sqrt(2)/2:1;return[re*k,im*k]};const[px,py]=axes(g,w,h,'x / L','|ψ|² and Re ψ','0','1','−2','4');line(g,300,px,u=>py((f(u)[0]+2)/6),'#9b6bff');line(g,300,px,u=>{const[a,b]=f(u);return py((a*a+b*b+2)/6)},'#48e5ff')}
+const views={home,slit,ent,tun,orb,zeno,zoom,atom,part,eq};let cur,last=0;
+// Particle universe
+const NP=2200,MP=Array.from({length:NP},()=>({x:rnd()*4-2,y:rnd()*4-2,z:rnd()*4-2,u:0,v:0,w:0}));
+let kind=0,age=0,spin=0,mx=-999,my=-999,flash=0;
+const names=['Probability sphere','The atom','Quantum knot','Cosmic spiral','Matter wave'];
+function goal(i,t){const f=i/NP,a=i*2.39996;
+if(kind==0){const y=1-2*f,r=sqrt(1-y*y);return[r*cos(a),y,r*sin(a)]}
+if(kind==1){if(i<400){const y=1-i/200,r=sqrt(1-y*y)*.22;return[r*cos(a),y*.22,r*sin(a)]}const j=i%3,b=f*60+t*1.5+j,x=1.3*cos(b),y=.42*sin(b),c=j*PI/3;return[x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),.4*sin(b+j)]}
+if(kind==2){const b=f*2*PI,r=.8+.35*cos(3*b),j=.1;return[r*cos(2*b)+j*cos(a),.4*sin(3*b)+j*sin(a),r*sin(2*b)+j*sin(a*1.7)]}
+if(kind==3){const r=sqrt(f)*1.5,b=(i%3)*2.094+r*3.5+t*.3+sin(a)*.25;return[r*cos(b),sin(a*3)*.12*(1.5-r),r*sin(b)]}
+const x=(i%50)/49*2.6-1.3,z=Math.floor(i/50)/43*2.6-1.3;return[x,.28*sin(Math.hypot(x,z)*8-t*3),z]}
+function next(){kind=(kind+1)%5;age=0;flash=1;for(const p of MP){p.x*=.05;p.y*=.05;p.z*=.05;p.u=(rnd()-.5)*.3;p.v=(rnd()-.5)*.3;p.w=(rnd()-.5)*.3}}
+const hx=$('hx'),at=e=>{const b=hx.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top};
+hx.onpointermove=at;hx.onclick=e=>{at(e);next()};hx.onpointerleave=hx.onpointercancel=()=>mx=my=-999;
+function universe(t,dt){const{g,w,h}=cv('hx'),R=Math.min(w*.34,h*.33),tm=still?0:t;if(!still){age+=dt;spin+=dt*.25;if(age>7)next()}flash*=.93;
+const turn=spin+(mx>0?(mx/w-.5)*1.5:0),c=cos(turn),s=sin(turn),ct=cos(.45),st=sin(.45);g.globalCompositeOperation='lighter';
+MP.forEach((p,i)=>{const q=goal(i,tm);p.u=(p.u+(q[0]-p.x)*.012)*.9;p.v=(p.v+(q[1]-p.y)*.012)*.9;p.w=(p.w+(q[2]-p.z)*.012)*.9;p.x+=p.u;p.y+=p.v;p.z+=p.w;
+const X=p.x*c-p.z*s,Z=p.x*s+p.z*c,Y=p.y*ct-Z*st,D=p.y*st+Z*ct,k=3.2/(3.2+D);let sx=w/2+X*R*k,sy=h/2+Y*R*k;
+const dx=sx-mx,dy=sy-my,d=Math.hypot(dx,dy);if(d<70&&d>0){const f=(70-d)*.6/d;sx+=dx*f;sy+=dy*f}
+const z=Math.max(.8,k*k*2.2);g.fillStyle=`hsla(${185+i%3*55+sin(tm+i*.01)*30},100%,65%,.75)`;g.fillRect(sx,sy,z,z);if(!(i%40)){g.globalAlpha=.15;g.beginPath();g.arc(sx,sy,z*5,0,7);g.fill();g.globalAlpha=1}});
+if(flash>.02){g.strokeStyle=`rgba(160,230,255,${flash})`;g.lineWidth=3;g.beginPath();g.arc(w/2,h/2,(1-flash)*w*.7,0,7);g.stroke()}
+g.globalCompositeOperation='source-over';g.fillStyle='#fff';g.textAlign='center';g.font='700 18px Sora,sans-serif';g.fillText(names[kind],w/2,h-34);txt(g,'Tap to collapse',w/2,h-14);g.textAlign='left'}
+views.home=universe;
+// Big Bang intro
+function bang(){if(still)return;const c=document.createElement('canvas');c.setAttribute('aria-label','Big Bang intro, tap to skip');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;background:#000;z-index:99;touch-action:none';document.body.append(c);const W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext('2d'),M=Math.hypot(W,H)/2,P=Array.from({length:1600},(_,i)=>({a:rnd()*2*PI,v:(.1+rnd()**.6)*M,s:1+rnd()*3,h:[190,265,320,45][i%4],w:(rnd()-.5)*1.5}));let t0,dead=false;const end=()=>{if(!dead){dead=true;c.remove();next()}};c.onclick=end;
+function f(ms){if(dead)return;t0??=ms;const T=(ms-t0)/1000,e=T-1.1;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.fillStyle='rgba(0,0,5,.25)';g.fillRect(0,0,W,H);const shake=e>0?14*exp(-e*4):0;g.translate(W/2+(rnd()-.5)*shake,H/2+(rnd()-.5)*shake);g.globalCompositeOperation='lighter';
+if(e<0){const k=T/1.1;for(const p of P.slice(0,300)){const r=p.v*(1-k)**2,a=p.a+k*k*6;g.fillStyle=`hsl(${p.h} 100% 70%)`;g.fillRect(cos(a)*r,sin(a)*r,p.s,p.s)}g.fillStyle='#fff';g.beginPath();g.arc(0,0,3+k*14+sin(T*40)*2,0,7);g.fill()}
+else{for(const p of P){const r=p.v*(1-exp(-e*2.2))+e*25,r0=r*.9,a=p.a+p.w*e*.3;g.strokeStyle=`hsl(${p.h} 100% ${80-Math.min(25,e*20)}%)`;g.lineWidth=p.s;g.beginPath();g.moveTo(cos(a)*r0,sin(a)*r0);g.lineTo(cos(a)*r+1,sin(a)*r);g.stroke()}
+for(let i=0;i<3;i++){const q=e-i*.22;if(q>0&&q<1.2){g.strokeStyle=`hsla(${190+i*65},100%,70%,${1-q/1.2})`;g.lineWidth=18*(1-q/1.2);g.beginPath();g.arc(0,0,q*M*1.2,0,7);g.stroke()}}
+if(e<.5){g.fillStyle=`rgba(190,220,255,${.6*(1-e*2)})`;g.fillRect(-W,-H,W*2,H*2)}
+if(e>.5){g.globalCompositeOperation='source-over';const k=Math.min(1,(e-.5)*3),z=1+2*(1-k)**3;g.scale(z,z);g.globalAlpha=k;g.textAlign='center';g.fillStyle='#fff';g.shadowColor='#9b6bff';g.shadowBlur=30;g.font=`700 ${Math.min(W*.13,86)}px Sora,sans-serif`;g.fillText('QUANTUM',0,-10);g.fillText('REALITY',0,Math.min(W*.13,86));g.shadowBlur=0;g.font='300 13px Sora,sans-serif';g.fillText('Tap to enter',0,Math.min(W*.13,86)+40);g.globalAlpha=1}}
+if(T>4){c.style.opacity=Math.max(0,1-(T-4)*1.6)}T>4.7?end():requestAnimationFrame(f)}requestAnimationFrame(f)}
+const again=document.createElement('button');again.textContent='Replay the Big Bang';again.onclick=bang;$('hx').before(again);setTimeout(()=>{if(cur=='home')bang()});
+[['1900','Planck quantises energy exchange to explain glowing bodies.'],['1905','Einstein proposes light quanta.'],['1913','Bohr gives the atom energy levels.'],['1924','De Broglie proposes matter waves.'],['1925–26','Heisenberg and Schrödinger build quantum mechanics.'],['1927','Uncertainty principle; electron diffraction observed.'],['1964','Bell finds a testable limit on local hidden variables.'],['2022','Nobel Prize for entanglement experiments: Aspect, Clauser, Zeilinger.']].forEach(([y,s])=>$('tl').insertAdjacentHTML('beforeend',`<details style="border-left:2px solid var(--v);padding:6px 12px"><summary class="r">${y}</summary>${s}</details>`));
+// Photoelectric
+const metals={'Caesium 2.1 eV':2.1,'Sodium 2.28 eV':2.28,'Zinc 4.3 eV':4.3,'Platinum 5.6 eV':5.6};
+const F=ui('fk',[['M','Metal',Object.keys(metals)],['l','Wavelength',150,700,5,400,'nm'],['I','Brightness',1,10,1,5,'']],()=>{});
+views.photo=t=>{const{g,w,h}=cv('fc'),E=1239.84/F.l,K=E-metals[F.M],col=F.l<380?'#b07bff':`hsl(${Math.max(0,(650-F.l)*1.0)} 100% 60%)`;$('fo').textContent=`Photon ${E.toFixed(2)} eV. `+(K>0?`Electrons leave with up to ${K.toFixed(2)} eV`:'No electrons: below threshold');g.fillStyle='#8892b0';g.fillRect(0,h-40,w,40);for(let i=0;i<F.I*3;i++){const u=(t*.6+i*.618)%1,x=(i*97)%w;g.fillStyle=col;g.beginPath();g.arc(x+(1-u)*60,u*(h-40),3,0,7);g.fill();if(K>0){const v=(t*sqrt(K)*.5+i*.37)%1;g.fillStyle='#48e5ff';g.fillRect(x+v*40,h-44-v*(h-50),5,5)}}};
+// Spectrum
+const Q=ui('rk',[['i','Start level n',2,7,1,3,''],['f','End level n',1,6,1,2,'']],()=>{});
+views.spec=t=>{const{g,w,h}=cv('rc'),Y=n=>30+(h-90)/(n*n);for(let n=1;n<8;n++){g.fillStyle='#3d7bff88';g.fillRect(40,Y(n),w-60,1);if(n<4)txt(g,'n='+n,8,Y(n)+4)}if(Q.i<=Q.f){$('ro').textContent='Emission needs a start level above the end level.';return}const l=91.18/(1/Q.f**2-1/Q.i**2),vis=l>=380&&l<=750,col=vis?`hsl(${Math.max(0,(650-l))} 100% 60%)`:'#fff';$('ro').textContent=`λ = ${l.toFixed(1)} nm (${vis?'visible':l<380?'ultraviolet':'infrared'}), photon ${(1239.84/l).toFixed(2)} eV`;const u=(t*.5)%1,y=Y(Q.i)+(Y(Q.f)-Y(Q.i))*Math.min(1,u*2);g.fillStyle='#48e5ff';g.beginPath();g.arc(w*.35,y,7,0,7);g.fill();if(u>.5)line(g,80,k=>w*.35+(u-.5)*w+k*70,k=>Y(Q.f)+sin(k*40)*9,col);g.fillStyle=col;g.fillRect(40,h-34,w-60,14)};
+// Uncertainty
+const U=ui('uk',[['x','Position spread Δx',.05,1,.05,.3,'nm']],()=>{});
+views.unc=()=>{const{g,w,h}=cv('uc'),dp=1.0546e-34/(2*U.x*1e-9);$('uo').textContent=`Minimum Δp = ${dp.toExponential(2)} kg m/s`;txt(g,'Position |ψ(x)|²',10,18);txt(g,'Momentum |φ(p)|²',w/2+10,18);[[U.x,0,'#48e5ff'],[.05/U.x,w/2,'#ff5cc8']].forEach(([s,o,c])=>line(g,300,u=>o+u*w/2,u=>h-20-exp(-(((u-.5)*3)**2)/(2*s*s))*(h-60),c))};
+// Quiz
+const QA=[['What does |ψ|² give?',['Energy','Probability density','Speed'],1],['Which particle carries electromagnetism?',['Gluon','Photon','Higgs boson'],1],['Brighter light below threshold ejects…',['No electrons','Faster electrons','More electrons'],0],['Can entanglement send messages faster than light?',['Yes','No','Only at short range'],1],['How many values can m take when l = 2?',['2','3','5'],2],['Squeezing Δx makes Δp…',['Larger','Smaller','Unchanged'],0]];
+let qn=0,sc=0;views.quiz=()=>{};function ask(){const b=$('qz');if(qn>=QA.length){b.innerHTML=`<h2>Score ${sc}/${QA.length}</h2><button>Try again</button>`;b.querySelector('button').onclick=()=>{qn=sc=0;ask()};return}const[q,o,c]=QA[qn];b.innerHTML=`<p>${qn+1}. ${q}</p>`;o.forEach((a,i)=>{const e=document.createElement('button');e.textContent=a;e.style.cssText='display:block;width:100%;margin:8px 0';e.onclick=()=>{if(b.dataset.done)return;b.dataset.done=1;if(i==c)sc++;e.textContent+=i==c?' ✓ Correct':` ✗ Answer: ${o[c]}`;setTimeout(()=>{delete b.dataset.done;qn++;ask()},1400)};b.append(e)})}ask();
+function route(){cur=views[location.hash.slice(1)]?location.hash.slice(1):'home';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==cur));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+cur));if(cur=='ent')ent();scrollTo(0,0)}
+addEventListener('hashchange',route);addEventListener('resize',()=>cur=='ent'&&ent());route();
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():$(cur).requestFullscreen?.();
+function loop(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;if(cur!='ent')views[cur](t,dt);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script></body></html>
